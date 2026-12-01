@@ -1,6 +1,8 @@
 /* Summary band: a dark, brand-coloured accordion that leads with one big number and lists its items as tags.
    Works with counts (each tag carries a count and share) and with labels only (the big number is the item count).
-   Colours are theme tokens only. The band sits on --nav-grad, so it is dark in every theme; text is --c-on-dark
+   Colours are theme tokens only. The band is filled with --c-band / --c-band2 when a theme sets them, otherwise with
+   the menu bar colours --c-nav-bg / --c-nav-bg2. A theme whose menu bar is light (for example a white sidebar) must
+   set --c-band and --c-band2 to dark colours, or the band washes out. Text is --c-on-dark
    at 100% or 78% (6.2:1 or more on every theme) and gold is used only for the top edge and the icon. */
 .tx-summary-band-row { display: grid; gap: var(--s-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .tx-summary-band-row:has(> .tx-summary-band:not([open])) { align-items: start; }
@@ -8,10 +10,13 @@
 
 .tx-summary-band {
   --tx-sb-sub: color-mix(in srgb, var(--c-on-dark) 78%, transparent);
+  --tx-sb-bg: var(--c-band, var(--c-nav-bg));
+  --tx-sb-bg2: var(--c-band2, var(--c-nav-bg2));
   position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
   color: var(--c-on-dark); border-radius: var(--rad-lg); box-shadow: var(--shadow-2);
   border: 1px solid color-mix(in srgb, var(--c-on-dark) 10%, transparent);
-  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--c-on-dark) 7%, transparent) 0%, transparent 55%), var(--nav-grad);
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--c-on-dark) 7%, transparent) 0%, transparent 55%),
+    linear-gradient(160deg, var(--tx-sb-bg2) 0%, var(--tx-sb-bg) 70%);
 }
 .tx-summary-band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold-foil); }
 

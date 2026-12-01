@@ -18,6 +18,7 @@ everything derived from it (tints, gradients, shadows) follows. Never write the 
 | `--c-on-brand` | Text and icons on a brand fill (instead of white) |
 | `--c-gold` / `--c-gold-dk` | Accent: focus ring, hover borders, active markers / gold text |
 | `--c-nav-bg` / `--c-nav-bg2` / `--c-on-dark` | Menu bar and dark bands / text on them |
+| `--c-band` / `--c-band2` (optional) | Fill of dark bands such as `tx-summary-band`. Unset, they fall back to `--c-nav-bg` / `--c-nav-bg2`. A theme with a light menu bar must set both to dark colours. |
 | `--c-green` + `--c-green-bg` | Success, approved |
 | `--c-red` + `--c-red-bg` | Error, rejected, destructive |
 | `--c-amber` + `--c-amber-bg` | Warning, pending |
