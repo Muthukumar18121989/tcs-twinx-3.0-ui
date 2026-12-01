@@ -460,6 +460,68 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
 .tx-kpi__delta--up { color: var(--c-green); }
 .tx-kpi__delta--down { color: var(--c-red); }
 
+/* ── summary-band [stable] ── */
+/* Summary band: a dark, brand-coloured accordion that leads with one big number and lists its items as tags.
+   Works with counts (each tag carries a count and share) and with labels only (the big number is the item count).
+   Colours are theme tokens only. The band sits on --nav-grad, so it is dark in every theme; text is --c-on-dark
+   at 100% or 78% (6.2:1 or more on every theme) and gold is used only for the top edge and the icon. */
+.tx-summary-band-row { display: grid; gap: var(--s-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.tx-summary-band-row:has(> .tx-summary-band:not([open])) { align-items: start; }
+@media (max-width: 1023px) { .tx-summary-band-row { grid-template-columns: minmax(0, 1fr); } }
+
+.tx-summary-band {
+  --tx-sb-sub: color-mix(in srgb, var(--c-on-dark) 78%, transparent);
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  color: var(--c-on-dark); border-radius: var(--rad-lg); box-shadow: var(--shadow-2);
+  border: 1px solid color-mix(in srgb, var(--c-on-dark) 10%, transparent);
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--c-on-dark) 7%, transparent) 0%, transparent 55%), var(--nav-grad);
+}
+.tx-summary-band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold-foil); }
+
+.tx-summary-band__head {
+  display: flex; align-items: center; gap: var(--s-md); padding: 18px 22px; cursor: pointer; list-style: none;
+  border-radius: var(--rad-lg);
+}
+.tx-summary-band__head::-webkit-details-marker { display: none; }
+.tx-summary-band__head:focus-visible { outline: 2px solid var(--c-gold); outline-offset: -2px; }
+.tx-summary-band[open] > .tx-summary-band__head { padding-bottom: 0; }
+.tx-summary-band__icon {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--rad-md);
+  background: var(--nav-fill-hover); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-gold) 45%, transparent);
+  color: color-mix(in srgb, var(--c-gold) 65%, var(--c-on-dark));
+}
+.tx-summary-band__icon svg { width: 20px; height: 20px; }
+.tx-summary-band__titles { flex: 1; min-width: 0; }
+.tx-summary-band__title { margin: 0; font: 600 var(--t-lead)/1.25 var(--disp); color: var(--c-on-dark); }
+.tx-summary-band__sub { margin-top: 3px; font-size: var(--t-small); color: var(--tx-sb-sub); }
+.tx-summary-band__peek { font-size: var(--t-body); color: var(--tx-sb-sub); white-space: nowrap; }
+.tx-summary-band__peek b { font-family: var(--disp); font-weight: 600; color: var(--c-on-dark); font-variant-numeric: tabular-nums; }
+.tx-summary-band[open] .tx-summary-band__peek { visibility: hidden; }
+.tx-summary-band__chev { flex: none; width: 18px; height: 18px; color: var(--tx-sb-sub); transition: transform var(--m-base) var(--ease); }
+.tx-summary-band[open] .tx-summary-band__chev { transform: rotate(180deg); }
+
+.tx-summary-band__body { display: flex; align-items: flex-start; gap: 22px; flex: 1; padding: var(--s-lg) 22px 20px; }
+.tx-summary-band__hero { flex: none; min-width: 110px; padding-right: 22px; border-right: 1px solid var(--nav-line); }
+.tx-summary-band__value { display: block; font: 600 34px/1 var(--disp); letter-spacing: -.01em; color: var(--c-on-dark); font-variant-numeric: tabular-nums; }
+.tx-summary-band__unit { display: block; margin-top: 6px; font-size: var(--t-small); color: var(--tx-sb-sub); }
+.tx-summary-band__group { min-width: 0; }
+.tx-summary-band__label { margin-bottom: 10px; font: 600 var(--t-caption)/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-sb-sub); }
+.tx-summary-band__tags { display: flex; flex-wrap: wrap; gap: var(--s-sm); margin: 0; padding: 0; list-style: none; }
+.tx-summary-band__tag {
+  display: inline-flex; align-items: center; gap: var(--s-sm); padding: 5px var(--s-md); border-radius: var(--rad-sm);
+  font-size: var(--t-body); color: var(--c-on-dark); background: var(--nav-fill-hover); cursor: default;
+}
+.tx-summary-band__count { padding-left: var(--s-sm); border-left: 1px solid color-mix(in srgb, var(--c-on-dark) 22%, transparent); font-family: var(--disp); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tx-summary-band__share { font-size: var(--t-small); color: var(--tx-sb-sub); font-variant-numeric: tabular-nums; }
+.tx-summary-band__tag--more { color: var(--tx-sb-sub); background: transparent; box-shadow: inset 0 0 0 1px var(--nav-line); }
+.tx-summary-band__empty { margin: 0; font-size: var(--t-body); color: var(--tx-sb-sub); }
+
+@media (max-width: 479px) {
+  .tx-summary-band__body { flex-direction: column; gap: var(--s-md); }
+  .tx-summary-band__hero { padding-right: 0; border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tx-summary-band__chev { transition: none; } }
+
 /* ── empty-state [stable] ── */
 /* Empty state */
 .tx-empty { display: flex; flex-direction: column; align-items: center; gap: var(--s-sm); padding: var(--s-xxxl) var(--s-lg); text-align: center; }
