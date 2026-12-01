@@ -64,9 +64,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .tx-summary-band__chev { transition: none; } }
 
-/* Decorative "digital twin" art in the top-right corner: a solid outline and its dotted twin.
+/* Decorative "orbits" art in the top-right corner: faint rings cut off by the card edge, with accent dots.
    Optional; add <span class="tx-summary-band__art" aria-hidden="true"> with one of the two SVGs from the examples
-   right after the summary. Faint on-dark lines, the twin in the theme accent; hidden on narrow screens. */
+   (round rings for customers, rounded squares for products) right after the summary. Hidden on narrow screens. */
 .tx-summary-band__art {
   position: absolute; top: 44px; right: -18px; z-index: 0; width: 210px; height: 170px; pointer-events: none;
   color: var(--c-on-dark);

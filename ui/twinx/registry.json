@@ -265,7 +265,7 @@
         },
         {
           "class": "tx-summary-band__art",
-          "description": "Optional decorative 'digital twin' line art in the top-right corner (person for customers, cube for products). aria-hidden; hidden below 640px."
+          "description": "Optional decorative 'orbits' line art in the top-right corner (round rings for customers, rounded squares for products). aria-hidden; hidden below 640px."
         },
         {
           "class": "tx-summary-band__empty",
@@ -302,7 +302,7 @@
         "tx-summary-band__art-twin"
       ],
       "examples": [
-        "With counts and twin art",
+        "With counts and orbit art",
         "Labels only, one collapsed",
         "Long list and empty list"
       ],

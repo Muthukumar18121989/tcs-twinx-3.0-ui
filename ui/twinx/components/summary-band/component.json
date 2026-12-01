@@ -10,7 +10,7 @@
     { "class": "tx-summary-band__count", "description": "Count inside a tag (with counts)." },
     { "class": "tx-summary-band__share", "description": "Share inside a tag, after the count." },
     { "class": "tx-summary-band__tag--more", "description": "Last tag when the list is long: show 7 tags, then '+N more'." },
-    { "class": "tx-summary-band__art", "description": "Optional decorative 'digital twin' line art in the top-right corner (person for customers, cube for products). aria-hidden; hidden below 640px." },
+    { "class": "tx-summary-band__art", "description": "Optional decorative 'orbits' line art in the top-right corner (round rings for customers, rounded squares for products). aria-hidden; hidden below 640px." },
     { "class": "tx-summary-band__empty", "description": "Text shown instead of the hero and tags when there are no items." }
   ],
   "a11y": "Built on native <details>/<summary>, so it opens with a click, Enter or Space and screen readers announce expanded or collapsed. Keep the title as a heading inside the summary, label the tag list with aria-labelledby, and keep icons aria-hidden. Tags are not interactive. Every text is 6.2:1 or more and the icon 4.4:1 or more on all five themes.",
