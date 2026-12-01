@@ -465,7 +465,8 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
    Works with counts (each tag carries a count and share) and with labels only (the big number is the item count).
    Colours are theme tokens only. The band is filled with --c-band / --c-band2 when a theme sets them, otherwise with
    the menu bar colours --c-nav-bg / --c-nav-bg2. A theme whose menu bar is light (for example a white sidebar) must
-   set --c-band and --c-band2 to dark colours, or the band washes out. Text is --c-on-dark
+   set --c-band and --c-band2 to dark colours, or the band washes out. A theme may also set --c-band-angle (gradient
+   direction, default 160deg) and --c-band-accent (icon and art accent, default --c-gold). Text is --c-on-dark
    at 100% or 78% (6.2:1 or more on every theme) and gold is used only for the top edge and the icon. */
 .tx-summary-band-row { display: grid; gap: var(--s-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .tx-summary-band-row:has(> .tx-summary-band:not([open])) { align-items: start; }
@@ -475,11 +476,13 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
   --tx-sb-sub: color-mix(in srgb, var(--c-on-dark) 78%, transparent);
   --tx-sb-bg: var(--c-band, var(--c-nav-bg));
   --tx-sb-bg2: var(--c-band2, var(--c-nav-bg2));
+  --tx-sb-angle: var(--c-band-angle, 160deg);
+  --tx-sb-accent: color-mix(in srgb, var(--c-band-accent, var(--c-gold)) 65%, var(--c-on-dark));
   position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
   color: var(--c-on-dark); border-radius: var(--rad-lg); box-shadow: var(--shadow-2);
   border: 1px solid color-mix(in srgb, var(--c-on-dark) 10%, transparent);
   background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--c-on-dark) 7%, transparent) 0%, transparent 55%),
-    linear-gradient(160deg, var(--tx-sb-bg2) 0%, var(--tx-sb-bg) 70%);
+    linear-gradient(var(--tx-sb-angle), var(--tx-sb-bg2) 0%, var(--tx-sb-bg) 70%);
 }
 .tx-summary-band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold-foil); }
 
@@ -493,7 +496,7 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
 .tx-summary-band__icon {
   display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--rad-md);
   background: var(--nav-fill-hover); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-gold) 45%, transparent);
-  color: color-mix(in srgb, var(--c-gold) 65%, var(--c-on-dark));
+  color: var(--tx-sb-accent);
 }
 .tx-summary-band__icon svg { width: 20px; height: 20px; }
 .tx-summary-band__titles { flex: 1; min-width: 0; }
@@ -517,7 +520,7 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
   font-size: var(--t-body); color: var(--c-on-dark); background: var(--nav-fill-hover); cursor: default;
 }
 .tx-summary-band__count { padding-left: var(--s-sm); border-left: 1px solid color-mix(in srgb, var(--c-on-dark) 22%, transparent); font-family: var(--disp); font-weight: 600; font-variant-numeric: tabular-nums; }
-.tx-summary-band__share { font-size: var(--t-small); color: var(--tx-sb-sub); font-variant-numeric: tabular-nums; }
+.tx-summary-band__share { font-size: var(--t-small); color: color-mix(in srgb, var(--c-on-dark) 90%, transparent); font-variant-numeric: tabular-nums; }
 .tx-summary-band__tag--more { color: var(--tx-sb-sub); background: transparent; box-shadow: inset 0 0 0 1px var(--nav-line); }
 .tx-summary-band__empty { margin: 0; font-size: var(--t-body); color: var(--tx-sb-sub); }
 
@@ -527,15 +530,18 @@ th, td { padding: 0; font-weight: inherit; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .tx-summary-band__chev { transition: none; } }
 
-/* Decorative "orbits" art in the top-right corner: faint rings cut off by the card edge, with accent dots.
-   Optional; add <span class="tx-summary-band__art" aria-hidden="true"> with one of the two SVGs from the examples
-   (round rings for customers, rounded squares for products) right after the summary. Hidden on narrow screens. */
+/* Decorative corner art, after the TwinX home banners: a thick ring cut off by the top-right corner and a faint
+   silhouette on the bottom edge (people for customers, stacked layers for products), with one part in the accent.
+   Optional; add the <span class="tx-summary-band__art" aria-hidden="true"> from the examples right after the summary.
+   Hidden on narrow screens. */
 .tx-summary-band__art {
-  position: absolute; top: 44px; right: -18px; z-index: 0; width: 210px; height: 170px; pointer-events: none;
+  position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; width: 240px; pointer-events: none;
   color: var(--c-on-dark);
 }
-.tx-summary-band__art svg { display: block; width: 100%; height: 100%; }
-.tx-summary-band__art-twin { color: color-mix(in srgb, var(--c-gold) 70%, var(--c-on-dark)); }
+.tx-summary-band__art svg { position: absolute; display: block; }
+.tx-summary-band__art .arc { top: 0; right: 0; width: 150px; height: 150px; }
+.tx-summary-band__art .fig { right: 14px; bottom: 0; width: 170px; height: 110px; }
+.tx-summary-band__art-twin { color: var(--tx-sb-accent); }
 .tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__head,
 .tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__body { position: relative; z-index: 1; }
 .tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__body { padding-right: 190px; }

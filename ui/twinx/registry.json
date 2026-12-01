@@ -265,7 +265,7 @@
         },
         {
           "class": "tx-summary-band__art",
-          "description": "Optional decorative 'orbits' line art in the top-right corner (round rings for customers, rounded squares for products). aria-hidden; hidden below 640px."
+          "description": "Optional decorative corner art after the TwinX home banners: a ring cut off by the top-right corner and a faint silhouette on the bottom edge (people for customers, stacked layers for products). aria-hidden; hidden below 640px."
         },
         {
           "class": "tx-summary-band__empty",
@@ -302,7 +302,7 @@
         "tx-summary-band__art-twin"
       ],
       "examples": [
-        "With counts and orbit art",
+        "With counts and corner art",
         "Labels only, one collapsed",
         "Long list and empty list"
       ],
