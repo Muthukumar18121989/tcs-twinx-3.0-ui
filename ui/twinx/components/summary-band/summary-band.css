@@ -63,3 +63,20 @@
   .tx-summary-band__hero { padding-right: 0; border-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tx-summary-band__chev { transition: none; } }
+
+/* Decorative "digital twin" art in the top-right corner: a solid outline and its dotted twin.
+   Optional; add <span class="tx-summary-band__art" aria-hidden="true"> with one of the two SVGs from the examples
+   right after the summary. Faint on-dark lines, the twin in the theme accent; hidden on narrow screens. */
+.tx-summary-band__art {
+  position: absolute; top: 44px; right: -18px; z-index: 0; width: 210px; height: 170px; pointer-events: none;
+  color: var(--c-on-dark);
+}
+.tx-summary-band__art svg { display: block; width: 100%; height: 100%; }
+.tx-summary-band__art-twin { color: color-mix(in srgb, var(--c-gold) 70%, var(--c-on-dark)); }
+.tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__head,
+.tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__body { position: relative; z-index: 1; }
+.tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__body { padding-right: 190px; }
+@media (max-width: 639px) {
+  .tx-summary-band__art { display: none; }
+  .tx-summary-band:has(> .tx-summary-band__art) > .tx-summary-band__body { padding-right: 22px; }
+}
